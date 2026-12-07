@@ -2,10 +2,11 @@
 //
 
 #include <iostream>
+#include <string>
 
 using namespace std; 
-/*
 
+/*
 struct Point
 {
     int x;
@@ -52,7 +53,7 @@ struct Trojkat
 
 };
 
-*/
+
 struct Bok
 {
     int dlugosc = -1; 
@@ -69,6 +70,56 @@ struct Prostokat
 int obwod(Prostokat);
 
 Prostokat fiatRect(int, int); 
+*/
+
+// ----------------------------------
+
+    // Do zadan
+
+struct Wspolzedne
+{
+    int x; 
+    int y; 
+};
+
+
+struct Prostokat
+{
+    int a; 
+    int b; 
+};
+
+double zwroc_pole(struct Prostokat p)
+{
+    double wynik = p.a * p.b;
+    return wynik;      
+}
+
+
+
+
+
+
+
+struct Ksiazka
+{
+    string tytul; 
+    string autor;
+    int rok_wydania; 
+    int liczba_stron; 
+
+};
+
+
+
+struct Produkt
+{
+    string nazwa_produktu = "";
+    double cena = -1; 
+    int liczba_w_magazynie = -1; 
+
+
+};
 
 
 int main()
@@ -158,11 +209,85 @@ int main()
 
     
 
-    */
+    
 
 
     Prostokat rectangle  = fiatRect(10, 5);
     cout << "Obwod prostokata: " << obwod(rectangle) << endl; 
+    
+
+
+
+    //Zadanie 1 
+
+
+    struct Wspolzedne punkciki;
+    punkciki.x = 5;
+    punkciki.y = 10; 
+    cout << "Wspolzedna punktu: ( " << punkciki.x << ", " << punkciki.y << " )" << endl; 
+    
+    //Zadanie 2 
+
+
+
+    Prostokat mojProstokat;
+    mojProstokat.a = 5; 
+    mojProstokat.b = 5; 
+    double pole = zwroc_pole(mojProstokat);
+    cout << "Pole prostokata wynosi: " << pole << endl;
+
+    
+    //Zadanie 4
+
+    Ksiazka ksiazka_1; 
+    ksiazka_1.autor = "Adam Mickiewicz";
+    ksiazka_1.tytul = "Dziady cz.2"; 
+    ksiazka_1.rok_wydania = 1823; 
+    ksiazka_1.liczba_stron = 45; 
+    cout << "Ksiazka zatytulowana: " << ksiazka_1.tytul << endl << "Autorstwa: " << ksiazka_1.autor << endl << "Wydana w roku: " << ksiazka_1.rok_wydania << endl << "Dluga na: " << ksiazka_1.liczba_stron << " stron." << endl; 
+    Ksiazka ksiazka_2;
+    ksiazka_2.autor = "Charles Dickens";
+    ksiazka_2.tytul = "Opowiesc Wigilijna";
+    ksiazka_2.rok_wydania = 1843;
+    ksiazka_2.liczba_stron = 125;
+    cout << "\nKsiazka zatytulowana: " << ksiazka_2.tytul << endl << "Autorstwa: " << ksiazka_2.autor << endl << "Wydana w roku: " << ksiazka_2.rok_wydania << endl << "Dluga na: " << ksiazka_2.liczba_stron << " stron." << endl;
+    */
+    //Zadanie 5
+   
+    Produkt tablica[5]; 
+    for (int i = 0; i < 5; i++)
+    {
+         cout << "Podaj nazwe [" << i + 1 << "] produktu: ";
+         cin >> tablica[i].nazwa_produktu;
+         cout << "Podaj cene: ";
+         cin >> tablica[i].cena; 
+         cout << "Podaj liczbe sztuk w magazynie: ";
+         cin >> tablica[i].liczba_w_magazynie;
+          
+
+        
+    }
+
+    cout << "Nazwa, \tcena, \tilosc" << endl;
+    for (int i = 0; i < 5; i++)
+    {
+        cout << tablica[i].nazwa_produktu << "\t" << tablica[i].cena << "\t" << tablica[i].liczba_w_magazynie  << endl;
+    }
+
+    double suma = 0; 
+    for (int i = 0; i < 5; i++)
+    {
+        suma += tablica[i].cena * tablica[i].liczba_w_magazynie;
+    }
+    cout << "Cena wszystkich podanych produktow: " << suma << endl;
+   
+    
+
+
+    
+    
+    
+
 
 
 
@@ -170,7 +295,7 @@ int main()
 
 
 }
-
+/*
 
 Prostokat fiatRect(int size1, int size2)
 {
@@ -189,3 +314,4 @@ int obwod(Prostokat x)
     int obwod = (x.a.dlugosc + x.b.dlugosc) * 2; 
     return obwod;
 }
+*/
