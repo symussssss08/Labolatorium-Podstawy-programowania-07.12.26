@@ -70,7 +70,30 @@ struct Prostokat
 int obwod(Prostokat);
 
 Prostokat fiatRect(int, int); 
+
+
+
+
+struct Trojkat
+{
+    int a, b, c; 
+};
+
+void modyfikujNieprawidlowo(Trojkat tmp);
+void modyfikuj(Trojkat* tmp);
+
+struct DaneOsobowe
+{
+    string imie = "";
+    string nazwisko = "";
+    int wiek = -1; 
+};
+
 */
+
+
+
+
 
 // ----------------------------------
 
@@ -119,6 +142,13 @@ struct Produkt
     int liczba_w_magazynie = -1; 
 
 
+};
+
+struct Student
+{
+    string imie = "";
+    string nazwisko = "";
+    double ocena; 
 };
 
 
@@ -214,10 +244,67 @@ int main()
 
     Prostokat rectangle  = fiatRect(10, 5);
     cout << "Obwod prostokata: " << obwod(rectangle) << endl; 
+
+
     
 
 
+    Trojkat trg;
+    trg.a = 1; 
+    trg.b = 2; 
+    trg.c = 3; 
+    modyfikujNieprawidlowo(trg);
+    cout << "Obwod: " <<  trg.a + trg.b + trg.c << endl; 
+    modyfikuj(&trg);
+    cout << "Obwod: " << trg.a + trg.b + trg.c << endl; 
+    
 
+    int rozmiar; 
+    cout << "Podaj liczbe pracownikow: ";
+    cin >> rozmiar; 
+
+    DaneOsobowe* pracownicy = new DaneOsobowe[rozmiar]; 
+
+    for (int i = 0; i < rozmiar; i++)
+    {
+        cout << "Pracownik " << i + 1 << ":" << endl; 
+        cout << "Imie: ";
+        cin >> pracownicy[i].imie;
+        cout << "Nazwisko: ";
+        cin >> pracownicy[i].nazwisko; 
+        cout << "Wiek: ";
+        cin >> pracownicy[i].wiek;
+    }
+    for (int i = 0; i < rozmiar; i++)
+    {
+        cout << "Pracownik " << i + 1 << ":" << pracownicy[i].imie << " " << pracownicy[i].nazwisko << " " << pracownicy[i].wiek << "lat" << endl; 
+    }
+
+    delete[] pracownicy;
+    
+
+    // inny przykład do tej samej struktury 
+
+
+    DaneOsobowe jasiu;
+    jasiu.imie = "Jan"; 
+    jasiu.wiek = 10; 
+
+    DaneOsobowe* ania = new DaneOsobowe;
+    (*ania).imie = "Anna"; 
+    ania->imie = "Anna";
+    cout << ania->imie << endl;
+    delete ania; 
+
+    */
+
+
+
+
+
+
+
+    /*
     //Zadanie 1 
 
 
@@ -251,7 +338,7 @@ int main()
     ksiazka_2.rok_wydania = 1843;
     ksiazka_2.liczba_stron = 125;
     cout << "\nKsiazka zatytulowana: " << ksiazka_2.tytul << endl << "Autorstwa: " << ksiazka_2.autor << endl << "Wydana w roku: " << ksiazka_2.rok_wydania << endl << "Dluga na: " << ksiazka_2.liczba_stron << " stron." << endl;
-    */
+    
     //Zadanie 5
    
     Produkt tablica[5]; 
@@ -281,9 +368,49 @@ int main()
     }
     cout << "Cena wszystkich podanych produktow: " << suma << endl;
    
+    */
+
+    //Zadanie 6
+
+    double srednia = 0;
+    Student tablica[5]; 
+    for (int i = 0; i < 5; i++)
+    {
+        cout << "Student " << i + 1 << ":" << endl;
+        cout << "Imie: ";
+        cin >> tablica[i].imie;
+        cout << "Nazwisko: ";
+        cin >> tablica[i].nazwisko;
+        cout << "Ocena: ";
+        cin >> tablica[i].ocena; 
+    }
+    for (int i = 1; i < 5; i++)
+    {
+        srednia += tablica[i].ocena;
+    }
+    Student NajlepszyStudent = tablica[0];
+    for (int i = 0; i < 5; i++)
+    {
+        if (NajlepszyStudent.ocena < tablica[i].ocena)
+        {
+            NajlepszyStudent = tablica[i];
+        }
+    }
     
+    
+    cout << "Srednia ocena w grupie: " << srednia / 5 << endl;
+    cout << "Student z najlepsza ocena: " << NajlepszyStudent.imie << " " << NajlepszyStudent.nazwisko << " (" << NajlepszyStudent.ocena << ")" << endl;
+    
+    cout << "Studenci z ocenami powyzej sredniej: " << endl;
 
-
+    for (int i = 0; i < 5; i++)
+    {
+        if (tablica[i].ocena > srednia / 5)
+        {
+            cout << tablica[i].imie << " " << tablica[i].nazwisko << " " << tablica[i].ocena << endl;
+        }
+    }
+    
     
     
     
@@ -313,5 +440,19 @@ int obwod(Prostokat x)
     cout << "Bok 2: " << x.b.nazwa << " = " << x.b.dlugosc << "cm" << endl;
     int obwod = (x.a.dlugosc + x.b.dlugosc) * 2; 
     return obwod;
+}
+
+void modyfikujNieprawidlowo(Trojkat tmp)
+{
+    tmp.a = 10;
+    tmp.b = 10; 
+    tmp.c = 10; 
+}
+
+void modyfikuj(Trojkat* tmp)
+{
+    (*tmp).a = 10; 
+    (*tmp).b = 10; 
+    (*tmp).c = 10; 
 }
 */
