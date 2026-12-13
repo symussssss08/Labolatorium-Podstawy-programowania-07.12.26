@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <string>
+#include <cstdlib>
 
 using namespace std; 
 
@@ -151,6 +152,76 @@ struct Student
     double ocena; 
 };
 
+struct DataUrodzenia
+{
+    int dzien = -1; 
+    int miesiac = -1; 
+    int rok = -1; 
+};
+struct Osoba
+{
+    string imie = "";
+    string nazwisko = "";
+    DataUrodzenia a; 
+   
+};
+
+struct Punkt
+{
+    int x = -1; 
+    int y = -1; 
+};
+Punkt utworzPunkt(int x, int y)
+{
+    Punkt obiekt;
+    obiekt.x = x; 
+    obiekt.y = y; 
+    return obiekt;
+}
+void Zadanie8()
+{
+    int a, b, c, d; 
+    cout << "Podaj pierwsza wspolrzedna pierwszego punktu: ";
+    cin >> a; 
+    cout << "Podaj druga wspolrzedna pierwszego punktu: ";
+    cin >> b;
+    cout << "Podaj pierwsza wspolrzedna drugiego punktu: ";
+    cin >> c; 
+    cout << "Podaj druga wspolrzedna drugiego punktu: ";
+    cin >> d; 
+    Punkt p1 = utworzPunkt(a, b);
+    Punkt p2 = utworzPunkt(c, d);
+
+    cout << "Wspolzedne punktu pierwszego :(" << p1.x << ", " << p1.y << ")" << ", drugiego: (" << p2.x << ", " << p2.y << ")"   << endl;
+
+
+}
+
+
+struct Pracownik
+{
+    string imie = ""; 
+    string nazwisko = "";
+    double wynagrodzenie = -1; 
+};
+void podwyzka(Pracownik* osoba, double procent)
+{
+    
+    osoba->wynagrodzenie += osoba->wynagrodzenie * (procent / 100 );
+    cout << "Wynagrodzenie pracownika po podwyzce: " << osoba->wynagrodzenie <<  endl;
+    
+}
+struct Samochod
+{
+    string marka = "";
+    string model = "";
+    int rok_produkcji = -1; 
+    double przebieg = -1; 
+};
+ 
+
+
+    
 
 int main()
 {
@@ -368,7 +439,7 @@ int main()
     }
     cout << "Cena wszystkich podanych produktow: " << suma << endl;
    
-    */
+    
 
     //Zadanie 6
 
@@ -412,6 +483,74 @@ int main()
     }
     
     
+
+    //Zadanie 7 
+    
+    Osoba osoba_1;
+    cout << "Podaj imie: ";
+    cin >> osoba_1.imie;
+    cout << "Podaj nazwisko: ";
+    cin >> osoba_1.nazwisko; 
+    cout << "Podaj dzien urodzenia: ";
+    cin >> osoba_1.a.dzien;
+    cout << "Podaj miesiac urodzenia: ";
+    cin >> osoba_1.a.miesiac;
+    cout << "Podaj rok urodzenia: ";
+    cin >> osoba_1.a.rok;
+    cout << "Nazywam sie " << osoba_1.imie << " " << osoba_1.nazwisko << ", urodzilem sie: " << osoba_1.a.dzien << "-" << osoba_1.a.miesiac << "-" << osoba_1.a.rok << endl;
+    
+    //Zadanie 8
+
+    Zadanie8();
+    
+    
+    //Zadanie 9 
+    
+    double ileProcent;
+    Pracownik pracownik1;
+    cout << "Imie pracownika: ";
+    cin >> pracownik1.imie; 
+    cout << "Nazwisko pracownika: "; 
+    cin >> pracownik1.nazwisko;
+    cout << "Wynagrodzenie pracownika: ";
+    cin >> pracownik1.wynagrodzenie;
+    cout << "O ile procent zwiekszyc wynagrodzenie pracownika: ";
+    cin >> ileProcent;
+
+    cout << "Wynagrodzenie pracownika przed podwyzka: " << pracownik1.wynagrodzenie << endl;
+
+    podwyzka(&pracownik1, ileProcent);
+
+    cout << "Wynagrodzenie pracownika po podwyzce: " << pracownik1.wynagrodzenie << endl;
+
+    
+    //Zadanie 10
+
+    Samochod* auto1 = new Samochod; 
+    cout << "Podaj marke: ";
+    cin >> auto1->marka;
+    cout << "Podaj model: ";
+    cin >> auto1->model;
+    cout << "Podaj rok: ";
+    cin >> auto1->rok_produkcji; 
+    cout << "podaj przebieg: ";
+    cin >> auto1->przebieg; 
+
+    system("cls");
+
+    cout << "\nDane samochodu:" << endl;
+    cout << "Marka: " << auto1->marka << endl;
+    cout << "Model: " << auto1->model << endl;
+    cout << "Rok produkcji: " << auto1->rok_produkcji << endl;
+    cout << "Przebieg: " << auto1->przebieg << " km" << endl;
+
+
+    delete auto1; 
+    */
+
+    //Zadanie 11 
+    
+
     
     
 
